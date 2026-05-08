@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURE_STREAMS_PNPANDA</title>
+    <style>
+        body, html {
+            background: #000;
+            color: #00ff41;
+            font-family: 'Consolas', monospace;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Background Matrix */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .terminal-container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #00ff41;
+            margin: 10px;
+            box-shadow: 0 0 20px #00ff41;
+        }
+
+        .header {
+            background: #00ff41;
+            color: #000;
+            padding: 5px 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* The scrolling area */
+        #log-area {
+            flex: 1;
+            overflow-y: scroll;
+            padding: 20px;
+            font-size: 14px;
+            scrollbar-width: none;
+        }
+        #log-area::-webkit-scrollbar { display: none; }
+
+        .msg-special {
+            color: #fff;
+            background: rgba(0, 255, 65, 0.2);
+            padding: 10px;
+            border-left: 5px solid #fff;
+            margin: 15px 0;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px #fff;
+            animation: glow 1s infinite alternate;
+        }
+
+        .philosophy { color: #00e5ff; font-style: italic; margin-left: 20px; }
+        .science { color: #ff00ff; }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #00ff41; }
+            to { box-shadow: 0 0 20px #00ff41; }
+        }
+
+        /* Scanning effect */
+        .scanline {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(0deg, rgba(0, 255, 65, 0) 0%, rgba(0, 255, 65, 0.1) 50%, rgba(0, 255, 65, 0) 100%);
+            position: absolute;
+            top: -100px;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan { 0% { top: -100px; } 100% { top: 100%; } }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="scanline"></div>
+
+<div class="terminal-container">
+    <div class="header">
+        <span>> ROOT_ACCESS_GRANTED</span>
+        <span>BROTHERHOOD_ENCRYPTION_v4.0</span>
+    </div>
+    <div id="log-area">
+        </div>
+</div>
+
+<script>
+    const logArea = document.getElementById('log-area');
+    
+    // Matrix Background
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const columns = Math.floor(canvas.width / 20);
+    const drops = Array(columns).fill(1);
+
+    function drawMatrix() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0F0";
+        drops.forEach((y, i) => {
+            const text = String.fromCharCode(0x30A0 + Math.random() * 33);
+            ctx.fillText(text, i * 20, y * 20);
+            if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+    setInterval(drawMatrix, 50);
+
+    // Deep Messages for Brother
+    const timeline = [
+        { type: 'cmd', text: '> Initializing Deep Scan...' },
+        { type: 'cmd', text: '> target_id: PADMA NABHA PANDA' },
+        { type: 'cmd', text: '> status: ANALYZING_BOND_RELEVANCE...' },
+        { type: 'special', text: 'HAPPY RAKSHA BANDHAN, BHAI! 🎋🛡️' },
+        { type: 'phi', text: '"Law of Human Nature: Friendship is a gift, but Brotherhood is a biological and spiritual contract."' },
+        { type: 'sci', text: '> DNA Resonance: 99.9% Perfect Entanglement.' },
+        { type: 'cmd', text: '> Loading Memory Packets...' },
+        { type: 'special', text: 'PADMA NABHA PANDA - The Greatest Data Scientist & Brother.' },
+        { type: 'phi', text: '"The 48 Laws of Power says never outshine the master... but together, we outshine the world."' },
+        { type: 'sci', text: '> Atomic bond strength: UNBREAKABLE.' },
+        { type: 'cmd', text: '> System Check: Loyalty Level = INFINITY' },
+        { type: 'special', text: 'Thank you for always being my shield. 🛡️🧬' }
+    ];
+
+    let tIdx = 0;
+    function runSequence() {
+        if (tIdx < timeline.length) {
+            const line = document.createElement('div');
+            const data = timeline[tIdx];
+            
+            if (data.type === 'cmd') line.innerHTML = `<span style="color:#00ff41">${data.text}</span>`;
+            else if (data.type === 'special') line.className = 'msg-special', line.innerHTML = data.text;
+            else if (data.type === 'phi') line.className = 'philosophy', line.innerHTML = data.text;
+            else if (data.type === 'sci') line.className = 'science', line.innerHTML = data.text;
+
+            logArea.appendChild(line);
+            logArea.scrollTop = logArea.scrollHeight;
+            tIdx++;
+            
+            // Special timing for readability
+            setTimeout(runSequence, 2000); 
+        } else {
+            // After main messages, start infinite rapid data scroller
+            setInterval(rapidScroll, 100);
+        }
+    }
+
+    function rapidScroll() {
+        const line = document.createElement('div');
+        line.style.fontSize = "10px";
+        line.style.opacity = "0.5";
+        line.innerHTML = `> [LOG] HEX_${Math.random().toString(16).slice(2,10)} | DATA_SYNC_BOND_v4.0... OK | ENTROPY_MINIMIZED`;
+        logArea.appendChild(line);
+        logArea.scrollTop = logArea.scrollHeight;
+    }
+
+    runSequence();
+</script>
+</body>
+</html>
